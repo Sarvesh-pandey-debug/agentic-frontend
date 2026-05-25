@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yuno AI — Frontend
 
-## Getting Started
+Next.js frontend for the **AI Agent Orchestration Platform**.
 
-First, run the development server:
+Provides the visual UI for creating agents, building workflows, monitoring runs, and chatting with agents.
+
+---
+
+## 🚀 Quick Start
 
 ```bash
+# 1. Copy env and set the backend URL
+cp .env.example .env
+
+# 2a. Run with Docker Compose
+docker compose up --build -d
+
+# 2b. OR run locally
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Frontend is live at:
+# http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> **Note:** The backend must be running at `NEXT_PUBLIC_API_URL` (default: `http://localhost:8000`)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📁 Structure
 
-## Learn More
+```
+frontend/
+├── app/                      # Next.js App Router
+│   ├── (dashboard)/          # Dashboard layout group
+│   │   ├── agents/page.tsx   # Agents list & management
+│   │   ├── workflows/        # Workflow builder (Phase 3)
+│   │   ├── monitor/          # Live monitoring (Phase 5)
+│   │   ├── messages/         # Message history
+│   │   └── settings/
+│   ├── layout.tsx            # Root layout
+│   ├── page.tsx              # Redirects to /agents
+│   └── globals.css           # Design system (dark theme)
+├── components/
+│   ├── Sidebar.tsx           # Navigation sidebar
+│   └── agents/
+│       ├── AgentCard.tsx     # Agent card component
+│       └── CreateAgentModal.tsx  # Create agent form
+├── store/
+│   └── agentStore.ts         # Zustand state management
+├── lib/
+│   └── api.ts                # Axios API client
+├── Dockerfile
+├── docker-compose.yml
+└── .env.example
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🔑 Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Description | Default |
+|---|---|---|
+| `NEXT_PUBLIC_API_URL` | Backend API base URL | `http://localhost:8000` |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📦 Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Tool | Purpose |
+|---|---|
+| Next.js 15 | React framework (App Router) |
+| TypeScript | Type safety |
+| Tailwind CSS | Utility-first styling |
+| Zustand | Client state management |
+| Axios | HTTP API client |
+| React Flow | Visual workflow builder (Phase 3) |
+| Lucide React | Icon library |
