@@ -70,7 +70,7 @@ export default function AgentsPage() {
             left: 14,
             top: "50%",
             transform: "translateY(-50%)",
-            color: "var(--text-muted)",
+            color: "var(--text-secondary)",
           }}
         />
         <input

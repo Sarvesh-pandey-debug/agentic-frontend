@@ -95,7 +95,7 @@ export default function CreateAgentModal({ onClose }: Props) {
         >
           <div>
             <h2 style={{ fontWeight: 700, fontSize: 18, marginBottom: 2 }}>Create New Agent</h2>
-            <p style={{ fontSize: 13, color: "var(--text-muted)" }}>Configure your AI agent's identity and behaviour</p>
+            <p style={{ fontSize: 13, color: "var(--text-secondary)" }}>Configure your AI agent's identity and behaviour</p>
           </div>
           <button
             className="btn-ghost"
@@ -222,7 +222,7 @@ export default function CreateAgentModal({ onClose }: Props) {
                       fontSize: 12,
                       border: selected ? "1px solid var(--brand-primary)" : "1px solid var(--bg-border)",
                       background: selected ? "rgba(99,102,241,0.15)" : "var(--bg-card)",
-                      color: selected ? "var(--brand-primary)" : "var(--text-muted)",
+                      color: selected ? "var(--brand-primary)" : "var(--text-secondary)",
                       cursor: "pointer",
                       transition: "all 0.15s",
                     }}
@@ -251,7 +251,7 @@ export default function CreateAgentModal({ onClose }: Props) {
                       fontSize: 12,
                       border: selected ? "1px solid var(--brand-accent)" : "1px solid var(--bg-border)",
                       background: selected ? "rgba(6,182,212,0.15)" : "var(--bg-card)",
-                      color: selected ? "var(--brand-accent)" : "var(--text-muted)",
+                      color: selected ? "var(--brand-accent)" : "var(--text-secondary)",
                       cursor: "pointer",
                       transition: "all 0.15s",
                     }}

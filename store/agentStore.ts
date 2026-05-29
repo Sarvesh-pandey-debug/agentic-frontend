@@ -73,11 +73,17 @@ export const useAgentStore = create<AgentStore>((set, get) => ({
   },
 
   deleteAgent: async (id) => {
-    await api.delete(`/api/v1/agents/${id}`);
-    set((s) => ({
-      agents: s.agents.filter((a) => a.id !== id),
-      total: s.total - 1,
-    }));
+    set({ error: null });
+    try {
+      await api.delete(`/api/v1/agents/${id}`);
+      set((s) => ({
+        agents: s.agents.filter((a) => a.id !== id),
+        total: s.total - 1,
+      }));
+    } catch (e: any) {
+      set({ error: e.message || "Failed to delete agent" });
+      throw e;
+    }
   },
 
   setStatus: async (id, status) => {

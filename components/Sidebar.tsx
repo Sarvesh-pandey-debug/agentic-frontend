@@ -17,6 +17,7 @@ export default function Sidebar() {
 
   return (
     <aside
+      data-sidebar
       style={{
         width: 240,
         minHeight: "100vh",
@@ -29,29 +30,25 @@ export default function Sidebar() {
         top: 0,
         left: 0,
         zIndex: 50,
+        transition: "width 0.2s ease",
+        overflowX: "hidden",
       }}
     >
       {/* Logo */}
-      <div style={{ padding: "0 24px 32px" }}>
+      <div style={{ padding: "0 20px 32px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div
             style={{
-              width: 36,
-              height: 36,
-              borderRadius: 10,
+              width: 36, height: 36, borderRadius: 10, flexShrink: 0,
               background: "linear-gradient(135deg, var(--brand-primary), var(--brand-secondary))",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              display: "flex", alignItems: "center", justifyContent: "center",
             }}
           >
             <Zap size={18} color="white" />
           </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 15, color: "var(--text-primary)" }}>
-              Yuno AI
-            </div>
-            <div style={{ fontSize: 11, color: "var(--text-muted)" }}>Orchestration</div>
+          <div data-sidebar-label>
+            <div style={{ fontWeight: 700, fontSize: 15, color: "var(--text-primary)", whiteSpace: "nowrap" }}>Yuno AI</div>
+            <div style={{ fontSize: 11, color: "var(--text-secondary)", whiteSpace: "nowrap" }}>Orchestration</div>
           </div>
         </div>
       </div>
@@ -64,6 +61,7 @@ export default function Sidebar() {
             <Link
               key={href}
               href={href}
+              title={label}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -73,17 +71,19 @@ export default function Sidebar() {
                 marginBottom: 4,
                 color: active ? "var(--text-primary)" : "var(--text-secondary)",
                 background: active
-                  ? "linear-gradient(135deg, rgba(99,102,241,0.2), rgba(139,92,246,0.1))"
+                  ? "rgba(220, 38, 38, 0.08)"
                   : "transparent",
-                border: active ? "1px solid rgba(99,102,241,0.3)" : "1px solid transparent",
+                border: active ? "1px solid rgba(220, 38, 38, 0.2)" : "1px solid transparent",
                 textDecoration: "none",
                 fontSize: 14,
                 fontWeight: active ? 600 : 400,
                 transition: "all 0.2s ease",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
               }}
             >
-              <Icon size={16} color={active ? "var(--brand-primary)" : "var(--text-muted)"} />
-              {label}
+              <Icon size={16} color={active ? "var(--brand-primary)" : "var(--text-secondary)"} style={{ flexShrink: 0 }} />
+              <span data-sidebar-label>{label}</span>
             </Link>
           );
         })}
@@ -92,15 +92,13 @@ export default function Sidebar() {
       {/* Footer */}
       <div
         style={{
-          padding: "16px 24px 0",
+          padding: "16px 20px 0",
           borderTop: "1px solid var(--bg-border)",
           marginTop: 16,
         }}
       >
-        <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
-          AI Orchestration Platform
-        </div>
-        <div style={{ fontSize: 11, color: "var(--text-muted)" }}>v1.0.0 · Phase 1</div>
+        <div data-sidebar-label style={{ fontSize: 11, color: "var(--text-secondary)", whiteSpace: "nowrap" }}>AI Orchestration Platform</div>
+        <div data-sidebar-label style={{ fontSize: 11, color: "var(--text-secondary)", whiteSpace: "nowrap" }}>v1.0.0 · Phase 3</div>
       </div>
     </aside>
   );

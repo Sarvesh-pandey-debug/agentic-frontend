@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Brand palette */
-  --brand-primary: #6366f1;      /* indigo */
-  --brand-secondary: #8b5cf6;    /* violet */
-  --brand-accent: #06b6d4;       /* cyan */
-  --brand-glow: rgba(99, 102, 241, 0.4);
+  /* Brand palette based on screenshot */
+  --brand-primary: #dc2626;      /* Cherry red */
+  --brand-secondary: #0f172a;    /* Deep navy */
+  --brand-accent: #0d9488;       /* Teal/cyan */
+  --brand-glow: rgba(220, 38, 38, 0.15);
 
-  /* Dark surface system */
-  --bg-base:    #070711;
-  --bg-surface: #0e0e1a;
-  --bg-card:    #14142a;
-  --bg-hover:   #1c1c38;
-  --bg-border:  rgba(99, 102, 241, 0.15);
+  /* Light surface system */
+  --bg-base:    #f8fafc;         /* Soft off-white background */
+  --bg-surface: #ffffff;         /* Solid white for containers */
+  --bg-card:    #ffffff;         /* Solid white cards */
+  --bg-hover:   #f1f5f9;         /* Very light grey-blue */
+  --bg-border:  #e2e8f0;         /* Light slate border */
 
-  /* Text */
-  --text-primary:   #f0f0ff;
-  --text-secondary: #9999cc;
-  --text-muted:     #55557a;
+  /* Text colors */
+  --text-primary:   #0f172a;     /* Slate 900 for dark titles */
+  --text-secondary: #475569;     /* Slate 600 for body text */
+  --text-muted:     #94a3b8;     /* Slate 400 for secondary details */
 
   /* Status colours */
-  --status-active:   #22d3ee;
-  --status-inactive: #6b7280;
-  --status-error:    #f87171;
-  --status-running:  #fbbf24;
+  --status-active:   #0d9488;    /* Teal */
+  --status-inactive: #64748b;    /* Slate */
+  --status-error:    #ef4444;    /* Red */
+  --status-running:  #f59e0b;    /* Amber */
 }
 
 @theme inline {
@@ -54,10 +54,11 @@ body {
 
 /* ─── Glass Card ────────────────────────────────────────────────────────────── */
 .glass-card {
-  background: rgba(14, 14, 26, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(20px);
   border: 1px solid var(--bg-border);
   border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
 /* ─── Gradient text ─────────────────────────────────────────────────────────── */
@@ -94,6 +95,10 @@ body {
 }
 
 @keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin {
   to { transform: rotate(360deg); }
 }
 
@@ -166,3 +171,58 @@ body {
 .badge-inactive { background: rgba(107,114,128, 0.1); color: var(--status-inactive); border: 1px solid rgba(107,114,128,0.3); }
 .badge-error    { background: rgba(248,113,113, 0.1); color: var(--status-error);    border: 1px solid rgba(248,113,113,0.3); }
 .badge-running  { background: rgba(251,191,36,  0.1); color: var(--status-running);  border: 1px solid rgba(251,191,36, 0.3); }
+
+/* ─── Spin keyframe (used in Monitor/Settings loading states) ────────────── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── Skeleton loader ───────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-hover) 50%, var(--bg-card) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+/* ─── Responsive layout ─────────────────────────────────────────────────────── */
+
+/* Tablet: collapse sidebar to icon strip */
+@media (max-width: 900px) {
+  /* Sidebar becomes narrow icon strip */
+  aside[data-sidebar] {
+    width: 64px !important;
+  }
+  aside[data-sidebar] [data-sidebar-label] {
+    display: none !important;
+  }
+  main[data-main] {
+    margin-left: 64px !important;
+    padding: 20px !important;
+  }
+}
+
+/* Mobile: hide sidebar, use bottom nav or full-width */
+@media (max-width: 600px) {
+  aside[data-sidebar] {
+    display: none !important;
+  }
+  main[data-main] {
+    margin-left: 0 !important;
+    padding: 16px !important;
+  }
+  .glass-card {
+    border-radius: 12px;
+  }
+  h1 { font-size: 22px !important; }
+}
+
+/* Fluid grid helpers */
+.grid-auto-fill-200 { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.grid-auto-fill-320 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+
